@@ -31,3 +31,4 @@ db.scans.ensureIndex( {"events.cve": 1} );
 ```javascript
 db.scans.ensureIndex( {"events.severity": 1} );
 ```
+### [Home, James!](https://github.com/gehrhorn/nessus-analyzer/wiki)
