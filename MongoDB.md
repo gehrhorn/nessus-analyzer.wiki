@@ -38,3 +38,6 @@ MongoDB is a [NoSQL](https://en.wikipedia.org/wiki/NoSQL) database that enforces
 $ ./nessus-analyzer.rb -f report.nessus -m development -t web,dev
 ```
 Sends data from the ```report.nessus``` file to the ```development``` database and tag it with ```web``` and ```dev``` tags.
+
+#### Why MongoDB?
+It has a Ruby driver. The docs are great. We already had one at work. 
