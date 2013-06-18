@@ -10,7 +10,7 @@ MongoDB has better [guidance](http://docs.mongodb.org/manual/applications/indexe
 ## Indexes
 ### Index on IP address
 ```javascript
-db.scans.ensureIndex( { "ip": 1 } )[
+db.scans.ensureIndex( { "ip": 1 } )
 ```
 ### Index on Hostname
 ```javascript
