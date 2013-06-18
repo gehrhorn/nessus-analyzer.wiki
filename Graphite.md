@@ -26,3 +26,5 @@ Over time you want 1, 3, and 4 to trend downwards. 2 isn't a bona fide risk meas
 $ ./nessus-analyzer.rb --graphite-server graphite --graphite-metric security.scans.web_servers
 ```
 This sends data to the ```graphite``` server under the ```security.scans.web_servers``` metric. 
+
+### [Home, James!](https://github.com/gehrhorn/nessus-analyzer/wiki)
