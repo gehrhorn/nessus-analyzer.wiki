@@ -32,7 +32,6 @@ The commands below create [multikey indexes](http://docs.mongodb.org/manual/core
 ```javascript
 db.scans.ensureIndex( {"events.cve": 1} );
 ```
-This makes a [Multikey Index](http://docs.mongodb.org/manual/core/indexes/#multikey-indexes) on the [CVE](http://cve.mitre.org/_ field of the events array. , but if you query on plugin ID (show me all systems that were scanned with CVE *x*).
 ### Index on Severity
 ```javascript
 db.scans.ensureIndex( {"events.severity": 1} );
