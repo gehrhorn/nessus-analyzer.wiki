@@ -18,3 +18,4 @@ $ ./nessus-analyzer.rb -f report.nessus --show-statistics
  | Events per host                          |         12.83 |
  +------------------------------------------+---------------+
 ```
+### [Home, James!](https://github.com/gehrhorn/nessus-analyzer/wiki)
