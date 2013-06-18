@@ -38,3 +38,4 @@ db.scans.find(
   }
 ).sort({ aggregate_cvss_score : -1})
 ```
+### [Home, James!](https://github.com/gehrhorn/nessus-analyzer/wiki)
