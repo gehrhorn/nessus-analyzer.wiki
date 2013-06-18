@@ -13,6 +13,7 @@ I'm forever wanting to find the most recent scan of a certain IP address or host
 ```javascript
 db.scans.ensureIndex( { ip: 1, scanned_on: -1 }, {name: "ips_with_date"} );
 ```
+<small>I normally wouldn't name an index, but did here for clarity</small>
 ### Index on Hostname
 ```javascript
 db.scans.ensureIndex( { hostname: 1, scanned_on: -1 }, {name: "hostname_with_date"} );
