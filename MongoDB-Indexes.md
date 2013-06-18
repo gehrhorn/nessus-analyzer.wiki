@@ -32,4 +32,59 @@ db.scans.ensureIndex( {"events.cve": 1} );
 ```javascript
 db.scans.ensureIndex( {"events.severity": 1} );
 ```
+## Covered Queries
+[Covered queries](http://docs.mongodb.org/manual/tutorial/create-indexes-to-support-queries/#create-indexes-that-support-covered-queries) are badass. Effectively, if you create a query that only queries items in the index, MongoDB only uses the index.
+
+In our [example above](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-hostname) we had a compound index on ```hostname``` and ```scanned_on```. If we create a query that only uses those fields, MongoDB doesn't even have to retrieve the document.
+```javascript
+mongos> db.scans.find({ "hostname": {$ne: null} }, {_id:0, hostname:1, scanned_on: 1}).explain();
+{
+        "cursor" : "BtreeCursor hostname_with_date multi",
+        "isMultiKey" : false,
+        "n" : 1092,
+        "nscannedObjects" : 1092,
+        "nscanned" : 1093,
+        "nscannedObjectsAllPlans" : 1092,
+        "nscannedAllPlans" : 1093,
+        "scanAndOrder" : false,
+        "indexOnly" : true,
+        "nYields" : 0,
+        "nChunkSkips" : 0,
+        "millis" : 6,
+        "indexBounds" : {
+                "hostname" : [
+                        [
+                                {
+                                        "$minElement" : 1
+                                },
+                                null
+                        ],
+                        [
+                                null,
+                                {
+                                        "$maxElement" : 1
+                                }
+                        ]
+                ],
+                "scanned_on" : [
+                        [
+                                {
+                                        "$maxElement" : 1
+                                },
+                                {
+                                        "$minElement" : 1
+                                }
+                        ]
+                ]
+        },
+        "server" : "devmongodb001",
+        "millis" : 6
+}
+
+```
+The important part is **"indexOnly": true,**. Separately, if we did
+```javascript
+db.scans.find({ "hostname": {$ne: null} }, {_id:0, hostname:1, scanned_on: 1, ip: 1}).explain();
+```
+we would get **"indexOnly": false,** because we're displaying the "ip" field, which isn't part of this index. 
 ### [Home, James!](https://github.com/gehrhorn/nessus-analyzer/wiki)
