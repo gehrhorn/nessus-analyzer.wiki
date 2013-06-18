@@ -41,3 +41,5 @@ Sends data from the ```report.nessus``` file to the ```development``` database a
 
 #### Why MongoDB?
 It has a Ruby driver. The docs are great. We already had one at work. 
+
+[Home, James!](https://github.com/gehrhorn/nessus-analyzer/wiki)
