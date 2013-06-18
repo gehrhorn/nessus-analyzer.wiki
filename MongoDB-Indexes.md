@@ -4,7 +4,7 @@ MongoDB has better [guidance](http://docs.mongodb.org/manual/applications/indexe
 * [Hostname](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-hostname)
 * [Operating System](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-operating-system)
 * [Scan Date](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-scanned_on)
-* [CVE](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-CVE)
+* [CVE](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-severity)
 * [Severity](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-severity)
 
 ## Indexes
@@ -28,7 +28,7 @@ The -1 creates the index in reverse order. This is a single-key index, so MongoD
 
 ## Multikey Indexes
 The commands below create [multikey indexes](http://docs.mongodb.org/manual/core/indexes/#multikey-indexes). These will be larger than single key indexes, but will drastically improve read queries that are of the ilk: "Show me all systems that exhibit event element *X*".
-### Index on CVE
+### Index on [CVE](http://cve.mitre.org/)
 ```javascript
 db.scans.ensureIndex( {"events.cve": 1} );
 ```
