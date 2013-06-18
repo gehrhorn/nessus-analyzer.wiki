@@ -24,6 +24,9 @@ production:
 ## Sending data to MongoDB
 On the command line you can use the ```--mongo <database>``` flag to specify one of the databases defined in ```config.yaml```. Optionally, you can tag the scan data with one or more tags. Syntax is ```--tag tag1,tag2,tag3```. Tags need to be separated by commas, with no spaces.
 
+## Querying Data
+[MongoDB](http://docs.mongodb.org/manual/core/read/) has excellent documentation on queries. Also, we have some [example queries](#) that may help get you started.
+
 ## Example
 ```sh
 $ ./nessus-analyzer.rb -f report.nessus -m development -t web,dev
