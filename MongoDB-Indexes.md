@@ -1,11 +1,11 @@
 # Description
 MongoDB has better [guidance](http://docs.mongodb.org/manual/applications/indexes/) than I do on indexing strategies. The big takeaway is that **your indexes need to support the queries you run**. When I query Nessus scan data I'm generally looking for only a few things:
-* IP address
-* Hostname
-* Operating System
-* Scan Date
-* [CVE](http://cve.mitre.org/)
-* Severity
+* [IP address](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-ip-address)
+* [Hostname](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-hostname)
+* [Operating System](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-operating-system)
+* [Scan Date](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-scanned_on)
+* [CVE](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-CVE)
+* [Severity](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-severity)
 
 ## Indexes
 ### Index on IP address
@@ -30,7 +30,7 @@ The -1 creates the index in reverse order. This is a single-key index, so MongoD
 The commands below create [multikey indexes](http://docs.mongodb.org/manual/core/indexes/#multikey-indexes). These will be larger than single key indexes, but will drastically improve read queries that are of the ilk: "Show me all systems that exhibit event element *X*".
 ### Index on CVE
 ```javascript
-db.scans.ensureIndex({"events.cve": 1});
+db.scans.ensureIndex( {"events.cve": 1} );
 ```
 This makes a [Multikey Index](http://docs.mongodb.org/manual/core/indexes/#multikey-indexes) on the CVE field of the events array. , but if you query on plugin ID (show me all systems that were scanned with CVE *x*).
 ### Index on Severity
