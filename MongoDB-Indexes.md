@@ -3,7 +3,6 @@ MongoDB has better [guidance](http://docs.mongodb.org/manual/applications/indexe
 * [IP address](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-ip-address)
 * [Hostname](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-hostname)
 * [Operating System](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-operating-system)
-* [Scan Date](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-scanned_on)
 * [CVE](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-severity)
 * [Severity](https://github.com/gehrhorn/nessus-analyzer/wiki/MongoDB-Indexes#index-on-severity)
 
