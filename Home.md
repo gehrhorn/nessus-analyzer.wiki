@@ -11,3 +11,6 @@ Want to [help](https://github.com/gehrhorn/nessus-analyzer#contributing)? I'd re
 * Improve the [documentation](https://github.com/gehrhorn/nessus-analyzer/blob/master/README.md)
 * Write some tests
 * [Fork](https://github.com/gehrhorn/nessus-analyzer/fork) the project and add new features
+
+## Thanks
+This wouldn't have been possible without [ruby-nesuss](https://github.com/mephux/ruby-nessus). Thanks also to [Wayfair.com](http://www.wayfair.com) for letting me release this under open source.
