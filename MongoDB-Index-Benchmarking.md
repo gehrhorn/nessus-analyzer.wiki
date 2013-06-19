@@ -1,6 +1,5 @@
 # The Importance of Indexes
 I probably don't need to sell you on this, but in case I do.
-
 ## Benchmarking Indexes
 There are a lot of times that I want to know, "what was the last scan of 'mail1'?". To simulate the importance of indexes I took a scan with 184 hosts and added it to MongoDB until I had 50,000+ records. (Pretend you scan 1,000 hosts a week for a year, it adds up.) 
 ```javascript
